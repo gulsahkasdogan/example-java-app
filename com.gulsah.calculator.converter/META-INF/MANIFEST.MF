@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Converter
+Bundle-SymbolicName: com.gulsah.calculator.converter
+Bundle-Version: 1.0.0.qualifier
+Export-Package: com.gulsah.calculator.converter
+Import-Package: org.osgi.framework;version="1.10.0"
+Bundle-Vendor: GULSAHKASDOGAN
+Automatic-Module-Name: com.gulsah.calculator.converter
+Bundle-Activator: com.gulsah.calculator.converter.Activator
+Bundle-RequiredExecutionEnvironment: JavaSE-25

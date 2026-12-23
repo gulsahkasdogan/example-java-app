@@ -1,0 +1,10 @@
+# Eclipse workspace metadata
+.metadata/
+
+# Compiled output
+bin/
+
+# Scratch project, not part of the submission
+Swing_Test/
+
+.DS_Store
