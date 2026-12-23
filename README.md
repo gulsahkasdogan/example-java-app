@@ -8,7 +8,7 @@ A small calculator made of two OSGi bundles. The user types two numbers as words
 ## Requirements
 
 - Java 25
-- Eclipse with Plug-in Development (the Eclipse IDE for RCP and RAP Developers includes it)
+- Eclipse with Plug-in Development
 
 ## Running in Eclipse
 
