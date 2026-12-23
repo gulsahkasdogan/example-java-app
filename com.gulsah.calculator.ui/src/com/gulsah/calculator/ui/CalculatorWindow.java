@@ -112,23 +112,36 @@ public class CalculatorWindow extends JFrame {
     private void changeLanguage(Locale newLocale) {
         translate(first, newLocale);
         translate(second, newLocale);
-        translate(result, newLocale);
+        // error messages are not numbers, so remember which one is shown and translate it below
+        String errorKey = null;
+        if (result.getText().equals(messages.getString("invalid"))) {
+            errorKey = "invalid";
+        } else if (result.getText().equals(messages.getString("mathError"))) {
+            errorKey = "mathError";
+        } else {
+            translate(result, newLocale);
+        }
         
         locale = newLocale;
         setLabelTexts();
+        if (errorKey != null) {
+            result.setText(messages.getString(errorKey));
+        }
         pack();
     }
     
-    private void translate(JTextField field, Locale newLocale) {
+    // Returns false if the field does not contain a valid number in the current language
+    private boolean translate(JTextField field, Locale newLocale) {
+        if (field.getText().isBlank()) {
+            return true;
+        }
         try {
-        	if(field.getText().trim().length() > 0) {
-        		long value = converter.toNumber(field.getText(), locale);
-                field.setText(converter.toWords(value, newLocale));
-        	}
+            long value = converter.toNumber(field.getText(), locale);
+            field.setText(converter.toWords(value, newLocale));
+            return true;
         } catch (IllegalArgumentException e) {
             // not a valid number in the old language; leave the text as typed
-        	numeric.setText(" ");
-            result.setText(messages.getString("invalid"));
+            return false;
         }
     }
     

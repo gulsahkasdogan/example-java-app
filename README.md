@@ -28,10 +28,6 @@ The configuration starts Equinox directly through `org.eclipse.core.runtime.adap
 
 Closing the window stops the OSGi framework, so the process ends.
 
-### Why not the OSGi Framework launch on macOS
-
-Eclipse's **OSGi Framework** launch starts Equinox through the native `org.eclipse.equinox.launcher`. On macOS that launcher loads a Cocoa library before Swing starts. Swing then runs in embedded mode, and macOS treats the process as a background app: the window appears, but it cannot get keyboard focus. Starting the framework with `EclipseStarter` skips the native launcher, and the window behaves like a normal app.
-
 ## Language
 
 The app starts in Turkish unless the active locale is English. To start in English, change `-Duser.language=tr` to `-Duser.language=en` in the run configuration. Any other language falls back to Turkish. The selector in the top-right corner switches the language while the app is running.
